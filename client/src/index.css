@@ -1,0 +1,162 @@
+:root {
+  font-family: system-ui, Segoe UI, Roboto, sans-serif;
+  line-height: 1.45;
+  color: #1a1a1a;
+  background: #f4f5f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e1e4ea;
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 0.65rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: #333;
+}
+
+input {
+  padding: 0.45rem 0.5rem;
+  border: 1px solid #c9ced8;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  outline: 2px solid #3b6cff44;
+  border-color: #3b6cff;
+}
+
+.err {
+  color: #b00020;
+  font-size: 0.78rem;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: #1e4dff;
+  color: #fff;
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #e8ebf2;
+  color: #222;
+}
+
+.banner {
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.banner.approve {
+  background: #e6f6ea;
+  color: #0d5c2a;
+}
+
+.banner.reject {
+  background: #fdeaea;
+  color: #8a1212;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.reasons {
+  font-size: 0.82rem;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid #eef0f4;
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  background: #fafbfc;
+}
+
+.reason {
+  margin: 0.35rem 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #eceef3;
+}
+
+.reason:last-child {
+  border-bottom: none;
+}
+
+.code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #444;
+}
+
+.muted {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.portfolio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
