@@ -1,6 +1,11 @@
 import express from "express";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 import creditRoutes from "./routes/credit.routes.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export function createApp() {
   const app = express();
@@ -12,6 +17,16 @@ export function createApp() {
   });
 
   app.use("/api/credit", creditRoutes);
+
+  // Serve static files from the React app build directory
+  app.use(express.static(path.join(__dirname, "../../client/dist")));
+
+  // Catch all handler: send back React's index.html file for client-side routing
+  app.get("*", (req, res) => {
+    if (!req.path.startsWith("/api")) {
+      res.sendFile(path.join(__dirname, "../../client/dist/index.html"));
+    }
+  });
 
   app.use((err, _req, res, _next) => {
     console.error(err);
