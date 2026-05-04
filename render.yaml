@@ -2,7 +2,7 @@ services:
   - type: web
     name: micro-credit-api
     runtime: node
-    rootDir: server
+    rootDir: server  # Important: Build and run from server directory
     buildCommand: npm run build
     startCommand: npm start
     envVars:

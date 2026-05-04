@@ -44,9 +44,9 @@ A full-stack credit evaluation application built with React (frontend) and Node.
 1. **Connect your repository** to Render
 2. **Create a new Web Service** with these settings:
    - **Runtime**: Node
+   - **Root Directory**: `server` (important!)
    - **Build Command**: `npm run build`
-   - **Start Command**: `npm run start`
-   - **Root Directory**: (leave empty)
+   - **Start Command**: `npm start`
 
 3. **Environment Variables**:
    - `NODE_ENV`: `production`
