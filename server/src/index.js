@@ -12,9 +12,13 @@ app.listen(PORT, () => {
 });
 
 mongoose
-  .connect(MONGODB_URI)
+  .connect(MONGODB_URI, {
+    serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of 30s
+    socketTimeoutMS: 45000, // Close sockets after 45s of inactivity
+  })
   .then(() => console.log("MongoDB connected"))
   .catch((err) => {
     console.warn("MongoDB connection failed — evaluate/EMI still work; save/portfolio need a running DB.");
-    console.warn(err.message);
+    console.warn("Connection URI:", MONGODB_URI.replace(/:([^:@]{4})[^:@]*@/, ":****@")); // Hide password
+    console.warn("Error:", err.message);
   });

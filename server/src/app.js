@@ -13,7 +13,15 @@ export function createApp() {
   app.use(express.json({ limit: "256kb" }));
 
   app.get("/health", (_req, res) => {
-    res.json({ ok: true, service: "micro-credit-api" });
+    res.json({
+      ok: true,
+      service: "micro-credit-api",
+      mongodb: {
+        connected: mongoose.connection.readyState === 1,
+        state: mongoose.connection.readyState,
+        name: mongoose.connection.name || null
+      }
+    });
   });
 
   app.use("/api/credit", creditRoutes);
